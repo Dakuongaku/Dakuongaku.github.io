@@ -23,6 +23,25 @@ document.getElementById('year').textContent = new Date().getFullYear();
     const iframeEl = frameEl ? frameEl.querySelector('iframe') : null;
     if (!emptyEl || !frameEl || !iframeEl) return;
 
+    // On phones (one column) the player opens right under the tile you
+    // tapped; on wider screens it stays below the whole gallery.
+    const homeParent = player.parentNode;
+    const homeNext = player.nextSibling;
+    let activeTile = null;
+
+    function placePlayer(scroll) {
+      const oneColumn = getComputedStyle(gallery).gridTemplateColumns.split(' ').length === 1;
+      if (activeTile && oneColumn) {
+        activeTile.after(player);
+        player.style.gridColumn = '1 / -1';
+        if (scroll === true) player.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      } else if (player.parentNode !== homeParent) {
+        homeParent.insertBefore(player, homeNext);
+        player.style.gridColumn = '';
+      }
+    }
+    window.addEventListener('resize', function () { placePlayer(); });
+
     gallery.querySelectorAll('.credit-tile').forEach(function (tile) {
       tile.setAttribute('tabindex', '0');
       tile.setAttribute('role', 'button');
@@ -37,6 +56,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
           t.classList.remove('is-active');
         });
         tile.classList.add('is-active');
+        activeTile = tile;
+        placePlayer(true);
       }
 
       tile.addEventListener('click', function (e) {
