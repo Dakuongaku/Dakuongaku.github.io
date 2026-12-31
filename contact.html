@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Dāku</title>
+<meta name="description" content="Get in touch with Dāku - composer, game dev, and sound designer.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css?v=15">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="hero bg-hero">
+  <div class="hero-row">
+    <div class="hero-text-stack">
+      <div class="hero-brand">
+        <h1>DĀKU</h1>
+      </div>
+      <p class="hero-sub">Chiptune, Electronic,<br>and Game Composer.</p>
+    </div>
+    <img class="hero-portrait" src="assets/hero-character.png?v=15" alt="Dāku character art">
+  </div>
+</header>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="index.html">Main</a>
+      <a href="music.html">Music</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="section bg-socials">
+    <div class="section-inner contact-inner" style="text-align:center;">
+      <img class="signature" src="assets/signature.png" alt="Dāku pixel-art signature" style="margin-left:auto; margin-right:auto;">
+
+      <form id="contact-form" class="contact-form">
+        <label for="cf-name">Name</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name">
+
+        <label for="cf-email">Email *</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" required>
+
+        <label for="cf-subject">Subject</label>
+        <input id="cf-subject" name="subject" type="text">
+
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message"></textarea>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; <span id="year"></span> Dāku. Built with GitHub Pages.</p>
+</footer>
+
+<script src="script.js?v=15"></script>
+</body>
+</html>
